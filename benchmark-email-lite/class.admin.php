@@ -70,7 +70,7 @@ add_action( 'admin_menu', function() {
 
 	// Primary Menu
 	add_menu_page(
-		'Benchmark',
+		'Benchmark Email Lite',
 		'Benchmark',
 		'manage_options',
 		'wpbme_settings',
@@ -83,7 +83,7 @@ add_action( 'admin_menu', function() {
 
 		add_submenu_page(
 			'wpbme_settings',
-			'Settings',
+			'Benchmark Email Lite Settings',
 			'Settings',
 			'manage_options',
 			'wpbme_settings',
@@ -95,7 +95,7 @@ add_action( 'admin_menu', function() {
 	if( $wpbme_key && $wpbme_temp_token ) {
 		add_submenu_page(
 			'wpbme_settings',
-			'Interface',
+			'Benchmark Email Lite Interface',
 			'Interface',
 			'manage_options',
 			'wpbme_interface',
@@ -107,14 +107,14 @@ add_action( 'admin_menu', function() {
 	if( $wpbme_key ) {
 		add_submenu_page(
 			'wpbme_settings',
-			'Classic Widgets',
+			'Benchmark Email Lite Classic Widgets',
 			'Classic Widgets',
 			'manage_options',
 			'widgets.php'
 		);
 		add_submenu_page(
 			'wpbme_settings',
-			'Shortcodes',
+			'Benchmark Email Lite Shortcodes',
 			'Shortcodes',
 			'manage_options',
 			'wpbme_shortcodes',
@@ -127,9 +127,38 @@ add_action( 'admin_menu', function() {
 // Class For Namespacing Functions
 class wpbme_admin {
 
+	static function usage_tracker( $page_title ) {
+		?>
+		<script async src="https://www.googletagmanager.com/gtag/js?id=G-DTSJ4WHKWN"></script>
+		<script>
+		window.dataLayer = window.dataLayer || [];
+
+		function gtag() {
+			dataLayer.push( arguments );
+		}
+
+		gtag( 'js', new Date() );
+
+		gtag( 'config', 'G-DTSJ4WHKWN', {
+			//cookie_prefix: 'benchmark-email-lite',
+			//cookie_flags: 'SameSite=Lax;Secure',
+			send_page_view: false
+		} );
+
+		gtag( 'event', 'page_view', {
+			page_title: 'Benchmark Email Lite <?php echo $page_title; ?>',
+			page_location: window.location.href
+		} );
+		</script>
+	<?php
+	}
+
 	// Page Body For Classic Benchmark UI
 	static function page_interface() {
+
 		$tab = empty( $_GET['tab'] ) ? '/Emails/Dashboard' : '/' . sanitize_title( $_GET['tab'] );
+
+		self::usage_tracker( 'Interface ' . $tab );
 
 		// Handle P2C Requests
 		if( ! empty( $_GET['post_ids'] ) ) {
@@ -195,6 +224,8 @@ class wpbme_admin {
 
 	// Displays Shortcodes
 	static function page_shortcodes() {
+
+		self::usage_tracker( 'Shortcodes' );
 
 		$wpbme_api_2025 = get_option( 'wpbme_api_2025' );
 		$forms = wpbme_api::get_forms();

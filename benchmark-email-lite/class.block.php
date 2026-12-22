@@ -17,6 +17,7 @@ add_action( 'init', function() {
 				return sprintf(
 					'<div class="benchmark-email-signup">%s</div>',
 					wpbme_frontend::get_signup_form( $attributes['listId'] )
+					. wpbme_admin::usage_tracker( 'Block Edited' )
 				);
 			},
 		)

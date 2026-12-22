@@ -4,8 +4,8 @@ Donate link: https://codedcommerce.com/donate
 Tags: campaign, email marketing, mailing list, newsletter, sign up
 Requires at least: 4.9
 Requires PHP: 8.2
-Tested up to: 7.1
-Stable tag: 4.4.1
+Tested up to: 7.2
+Stable tag: 4.4.2
 License: GPLv2 (or later)
 
 Your Wordpress Site and Email Marketing all in one place!
@@ -120,7 +120,11 @@ These filter the blog post title, the content body, the email type and generated
 
 == Changelog ==
 
-= 4.4.1 2026-10-06 =
+= 4.4.2 on 2026-12-21 =
+
+* Added: GA4/GTM tracking of this plugin's admin page views for basic development analytics.
+
+= 4.4.1 on 2026-10-06 =
 
 * Added: Hyperlink to the Shortcodes page error message when no forms were found.
 * Fixed: Settings panel wasn't saving checkbox changes.

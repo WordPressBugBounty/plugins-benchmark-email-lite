@@ -24,6 +24,8 @@ class wpbme_settings {
 			return;
 		}
 
+		wpbme_admin::usage_tracker( 'Settings' );
+
 		// Handle Submissions
 		if( isset( $_POST['_wpnonce'] ) ) {
 

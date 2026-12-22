@@ -107,6 +107,9 @@ class wpbme_widget extends WP_Widget {
 			admin_url( 'admin.php?page=wpbme_interface&tab=Listbuilder' ),
 			__( 'Manage All Signup Forms', 'benchmark-email-lite' )
 		);
+
+		wpbme_admin::usage_tracker( 'Widget Edited' );
+
 	}
 
 	// Widget Save
